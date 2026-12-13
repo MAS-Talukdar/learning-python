@@ -144,47 +144,76 @@
 # ! Challenge 1 — Even or Odd
 # ! একটি সংখ্যা input নিয়ে সেটি Even নাকি Odd বের করো।
 
-# number = int(input("Enter a number: "))
-# math = number % 2
-# if math == 0:
-#     print("Even")
-# else:
-#     print("Odd")
+number = int(input("Enter a number: "))
+math = number % 2
+if math == 0:
+    print("Even")
+else:
+    print("Odd")
 
 # !Challenge 2 — Positive, Negative or Zero
 # !একটি সংখ্যা input নিয়ে সেটি Positive, Negative নাকি Zero তা নির্ণয় করো।
 
-# number = int(input("Enter a number: "))
-# if number>0:
-#     print("Positive")
-# elif number<0:
-#     print("Negative")
-# else:
-#     print("Zero")
+number = int(input("Enter a number: "))
+if number>0:
+    print("Positive")
+elif number<0:
+    print("Negative")
+else:
+    print("Zero")
 
 # ! Challenge 3 — Multiplication Table
 # ! User-এর কাছ থেকে একটি সংখ্যা নিয়ে তার 1 থেকে 10 পর্যন্ত নামতা print করো।
 
-# number = int(input("Enter a number: "))
-# for i in range(1, 11):
-#     print(f"{number } x {i} = {number*i}")
+number = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(f"{number } x {i} = {number*i}")
 
 # ! Challenge 4 — Sum of Numbers
 # ! 1 থেকে 100 পর্যন্ত সব সংখ্যার যোগফল বের করো।
 
-# total = 0
-# for i in range(1, 101):
-#     total = total + i
-#     print(total)
-
-#  total = total + i  means এটি আগের total-এর সঙ্গে নতুন i যোগ করছে। (total += i)
-
+num = 0
+for i in range(1, 101):
+    num += i
+    print(num)
 
 # ! Challenge 5 — Factorial
 # ! User-এর কাছ থেকে একটি সংখ্যা নিয়ে তার factorial বের করো।
 
-count = int(input("Enter a number: "))
+num = int(input("Enter a number: "))
 fact = 1
-for i in range(count, 0, -1):
-    fact = fact*i
-    print(fact)
+for i in range(1, num+1):
+    fact *= i
+print(fact)
+
+# ! Challenge 6 — Prime Number
+# ! একটি সংখ্যা Prime Number কিনা পরীক্ষা করো।
+
+number = int(input("Enter a number: "))
+
+if number <= 1:
+    print("It's not prime number")
+else:
+    for i in range(2, number):
+        if number%i == 0:
+            print("It's not prime number")
+            break # break jate multiple print na hoy
+        else:
+            print("It's a prime number")
+
+# ! Challenge 7 — FizzBuzz
+# ! 1 থেকে 100 পর্যন্ত print করবে।
+# ! - 3 দিয়ে বিভাজ্য হলে Fizz
+# ! - 5 দিয়ে বিভাজ্য হলে Buzz
+# ! - উভয় দিয়ে বিভাজ্য হলে FizzBuzz
+# ! - অন্যথায় সংখ্যাটি print করবে।
+
+for i in range(1, 101):
+    if i%3 == 0 and i%5 == 0:
+        print("FizzBuzz")
+    elif i%3 == 0:
+        print("Fizz")
+    elif i%5 == 0:
+        print("Buzz")
+    else:
+        print(i)
